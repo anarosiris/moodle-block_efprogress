@@ -394,7 +394,7 @@ final class progress_test extends \advanced_testcase {
 
     /**
      * With local_efreport installed, the numbers of the ring are the report's
-     * (hidden activities with completion count in its total; completions
+     * (hidden activities without measured time are not in its total; completions
      * outside the student's period do not), and the marks follow the same
      * period window: a completion outside it is flagged, never counted.
      */
@@ -425,7 +425,8 @@ final class progress_test extends \advanced_testcase {
         );
         \local_efreport\local\progressapi::reset_caches();
         $numbers = progress::report_numbers(get_course($course->id), (int) $student->id);
-        $this->assertSame(3, $numbers->total);
+        // The hidden activity is not the student's: the report counts the two they can see.
+        $this->assertSame(2, $numbers->total);
         $this->assertSame(1, $numbers->completed);
         $this->assertGreaterThan(0, $numbers->from);
         // Without a window the block's own list has two visible activities, both done.
