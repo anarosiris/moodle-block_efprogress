@@ -404,8 +404,9 @@ class block_efprogress extends block_base {
      */
     protected function ring(int $pct, string $big, string $small, string $label, string $color, string $sub = ''): string {
         $pct = max(0, min(100, $pct));
-        $hex = ($color === 'blue') ? '#0f6cbf' : '#1e7e34';
-        $style = "background: conic-gradient($hex 0 $pct%, var(--efp-track, #e8ecef) $pct% 100%);";
+        // Colours of the theme (see styles.css), with the brand colours as the fallback.
+        $arc = ($color === 'blue') ? 'var(--efp-blue-text, #0f6cbf)' : 'var(--efp-green-text, #1e7e34)';
+        $style = "background: conic-gradient($arc 0 $pct%, var(--efp-track, #e8ecef) $pct% 100%);";
         $hole = html_writer::div(
             html_writer::div(s($big), 'efp-pct')
             . html_writer::div(s($small), 'efp-frac'),

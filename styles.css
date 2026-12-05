@@ -4,9 +4,19 @@
 .block_efprogress .efprogress {
     --efp-green: #1e7e34;
     --efp-blue: #0f6cbf;
-    --efp-track: #e8ecef;
+    /* Green and blue as drawn over the card of the theme (figures, rings and
+       marks): they follow the theme, so they read on light and on dark cards. */
+    --efp-green-text: color-mix(in srgb, var(--efp-green) 72%, var(--bs-body-color, #1d2125));
+    --efp-blue-text: var(--bs-link-color, var(--efp-blue));
+    --efp-track: color-mix(in srgb, var(--bs-body-color, #1d2125) 11%, transparent);
     --efp-hole: var(--bs-card-bg, #fff);
     --efp-muted: var(--bs-secondary-color, #5b6771);
+}
+
+/* Dark colour mode (Moodle 5.3): lighter green and blue over the dark card. */
+[data-bs-theme="dark"] .block_efprogress .efprogress {
+    --efp-green-text: #7fd494;
+    --efp-blue-text: color-mix(in srgb, var(--bs-link-color, #7db8e8) 75%, var(--bs-body-color, #dee2e6));
 }
 
 .block_efprogress .efp-section + .efp-section {
@@ -43,7 +53,10 @@
     width: 68px;
     height: 68px;
     border-radius: 50%;
-    background: var(--efp-hole);
+    /* Always opaque: the card of the theme, over the page background when the
+       theme has transparent cards (the ring would otherwise show as a pie). */
+    background-color: var(--bs-body-bg, #fff);
+    background-image: linear-gradient(var(--efp-hole), var(--efp-hole));
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -53,12 +66,12 @@
 .block_efprogress .efp-pct {
     font-size: 17px;
     font-weight: 700;
-    color: var(--efp-green);
+    color: var(--efp-green-text);
     line-height: 1;
 }
 
 .block_efprogress .efp-ring-blue .efp-pct {
-    color: var(--efp-blue);
+    color: var(--efp-blue-text);
 }
 
 .block_efprogress .efp-frac {
@@ -77,7 +90,7 @@
 
 .block_efprogress .efp-rsub {
     font-size: 11px;
-    color: var(--efp-blue);
+    color: var(--efp-blue-text);
     margin-top: 1px;
     text-align: center;
 }
@@ -88,7 +101,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: var(--bs-light, #f4f8fb);
+    background: var(--bs-tertiary-bg, #f4f8fb);
     border: 1px solid var(--bs-border-color, #dbe7f0);
     border-radius: 14px;
     padding: 10px 18px;
@@ -100,7 +113,7 @@
 .block_efprogress .efp-big {
     font-size: 21px;
     font-weight: 700;
-    color: var(--efp-blue);
+    color: var(--efp-blue-text);
     font-variant-numeric: tabular-nums;
     line-height: 1.1;
 }
@@ -177,27 +190,29 @@
     outline: none;
 }
 
+/* The pastel backgrounds are a tint of green or blue over the card of the
+   theme, so the marks keep their contrast with light and with dark themes. */
 .block_efprogress .efp-done {
-    background: #e6f4ea;
-    color: var(--efp-green);
-    border-color: #bfe3cb;
+    background: color-mix(in srgb, var(--efp-green) 11%, var(--efp-hole));
+    color: var(--efp-green-text);
+    border-color: color-mix(in srgb, var(--efp-green) 28%, var(--efp-hole));
 }
 
 .block_efprogress .efp-done:hover,
 .block_efprogress .efp-done:focus {
-    border-color: var(--efp-green);
-    color: var(--efp-green);
+    border-color: var(--efp-green-text);
+    color: var(--efp-green-text);
 }
 
 .block_efprogress .efp-now {
-    background: #e3edf7;
-    color: var(--efp-blue);
-    border-color: var(--efp-blue);
+    background: color-mix(in srgb, var(--efp-blue) 12%, var(--efp-hole));
+    color: var(--efp-blue-text);
+    border-color: var(--efp-blue-text);
 }
 
 .block_efprogress .efp-now:hover,
 .block_efprogress .efp-now:focus {
-    color: var(--efp-blue);
+    color: var(--efp-blue-text);
     box-shadow: 0 0 0 2px rgba(15, 108, 191, 0.25);
 }
 
@@ -210,8 +225,8 @@
 
 .block_efprogress .efp-pend:hover,
 .block_efprogress .efp-pend:focus {
-    border-color: var(--efp-blue);
-    color: var(--efp-blue);
+    border-color: var(--efp-blue-text);
+    color: var(--efp-blue-text);
 }
 
 /* Locked (restricted): padlock without a link; the tooltip explains why. */
@@ -228,20 +243,20 @@
    but toned down and dashed: neither the ring nor the time report count it. */
 .block_efprogress .efp-done.efp-outside {
     background: var(--efp-hole);
-    color: #7f8f87;
-    border-color: #bfe3cb;
+    color: color-mix(in srgb, var(--efp-green) 25%, var(--bs-secondary-color, #6c757d));
+    border-color: color-mix(in srgb, var(--efp-green) 28%, var(--efp-hole));
     border-style: dashed;
 }
 
 .block_efprogress .efp-done.efp-outside:hover,
 .block_efprogress .efp-done.efp-outside:focus {
-    border-color: var(--efp-green);
-    color: var(--efp-green);
+    border-color: var(--efp-green-text);
+    color: var(--efp-green-text);
 }
 
 /* Visible keyboard focus (accessibility). */
 .block_efprogress .efp-mk:focus-visible {
-    outline: 2px solid var(--efp-blue);
+    outline: 2px solid var(--efp-blue-text);
     outline-offset: 2px;
 }
 
@@ -269,13 +284,13 @@
 }
 
 .block_efprogress .efp-dot-done {
-    background: #e6f4ea;
-    border: 1.5px solid #bfe3cb;
+    background: color-mix(in srgb, var(--efp-green) 11%, var(--efp-hole));
+    border: 1.5px solid color-mix(in srgb, var(--efp-green) 28%, var(--efp-hole));
 }
 
 .block_efprogress .efp-dot-now {
-    background: #e3edf7;
-    border: 1.5px solid var(--efp-blue);
+    background: color-mix(in srgb, var(--efp-blue) 12%, var(--efp-hole));
+    border: 1.5px solid var(--efp-blue-text);
 }
 
 .block_efprogress .efp-dot-pend {
@@ -290,7 +305,7 @@
 
 .block_efprogress .efp-dot-outside {
     background: var(--efp-hole);
-    border: 1.5px dashed #bfe3cb;
+    border: 1.5px dashed color-mix(in srgb, var(--efp-green) 28%, var(--efp-hole));
 }
 
 /* ── Horizontal layout (wide area: e.g. above the content in Boost Union).
@@ -398,26 +413,6 @@
         grid-column: 1 / -1;
         grid-row: 3;
         margin-top: 4px;
-    }
-}
-
-/* ── Dark theme: tone down the pastel backgrounds to keep contrast ───────── */
-@media (prefers-color-scheme: dark) {
-    .block_efprogress .efp-done,
-    .block_efprogress .efp-dot-done {
-        background: rgba(30, 126, 52, 0.25);
-        color: #7fd494;
-    }
-
-    .block_efprogress .efp-now,
-    .block_efprogress .efp-dot-now {
-        background: rgba(15, 108, 191, 0.25);
-        color: #7db8e8;
-    }
-
-    .block_efprogress .efp-done.efp-outside {
-        background: transparent;
-        color: #9fb8a7;
     }
 }
 

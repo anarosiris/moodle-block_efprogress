@@ -2,6 +2,16 @@
 
 All notable changes to this plugin are listed here.
 
+## [Unreleased]
+
+### Fixed
+- **Dark themes and the dark color mode of Moodle 5.3**: the blue figures ("you have 5h 27m left", the percentage of the
+  time ring) and the green ones were hard to read on a dark card. The rings, their figures and the marks now
+  take their colors from the theme. The marks no longer depend on the color scheme of the device, which
+  washed them out on a light theme when the device was in dark mode.
+- With a theme whose cards are transparent, the rings were drawn as filled circles and hid their figures. The
+  center of the ring is now always opaque.
+
 ## [0.6.5] - 2026-11-15
 
 ### Fixed
