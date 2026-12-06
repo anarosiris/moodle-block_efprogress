@@ -5,18 +5,46 @@
     --efp-green: #1e7e34;
     --efp-blue: #0f6cbf;
     /* Green and blue as drawn over the card of the theme (figures, rings and
-       marks): they follow the theme, so they read on light and on dark cards. */
-    --efp-green-text: color-mix(in srgb, var(--efp-green) 72%, var(--bs-body-color, #1d2125));
+       marks). These fixed values (the ones of the standard light theme) are
+       for browsers without color-mix(); the others take the mixes of the
+       @supports block below, which follow the theme. */
+    --efp-green-text: #1e6430;
     --efp-blue-text: var(--bs-link-color, var(--efp-blue));
-    --efp-track: color-mix(in srgb, var(--bs-body-color, #1d2125) 11%, transparent);
+    --efp-track: rgba(29, 33, 37, 0.11);
     --efp-hole: var(--bs-card-bg, #fff);
     --efp-muted: var(--bs-secondary-color, #5b6771);
+    /* Pastel backgrounds and borders of the marks, and the toned-down green
+       of what was done outside the training period. */
+    --efp-green-bg: #e6f1e9;
+    --efp-green-border: #c0dbc6;
+    --efp-blue-bg: #e2edf7;
+    --efp-outside-text: #59776b;
 }
 
 /* Dark colour mode (Moodle 5.3): lighter green and blue over the dark card. */
 [data-bs-theme="dark"] .block_efprogress .efprogress {
     --efp-green-text: #7fd494;
-    --efp-blue-text: color-mix(in srgb, var(--bs-link-color, #7db8e8) 75%, var(--bs-body-color, #dee2e6));
+    --efp-blue-text: #95c3e8;
+}
+
+/* The mixes are declared apart: a browser without color-mix() would not fall
+   back to an earlier declaration (they carry var(), so they are only found
+   invalid when computed), it would lose the colour. They follow the theme, so
+   they read on light and on dark cards; the pastels are a tint of green or
+   blue over the card of the theme. */
+@supports (color: color-mix(in srgb, #000 50%, #fff)) {
+    .block_efprogress .efprogress {
+        --efp-green-text: color-mix(in srgb, var(--efp-green) 72%, var(--bs-body-color, #1d2125));
+        --efp-track: color-mix(in srgb, var(--bs-body-color, #1d2125) 11%, transparent);
+        --efp-green-bg: color-mix(in srgb, var(--efp-green) 11%, var(--efp-hole));
+        --efp-green-border: color-mix(in srgb, var(--efp-green) 28%, var(--efp-hole));
+        --efp-blue-bg: color-mix(in srgb, var(--efp-blue) 12%, var(--efp-hole));
+        --efp-outside-text: color-mix(in srgb, var(--efp-green) 25%, var(--bs-secondary-color, #6c757d));
+    }
+
+    [data-bs-theme="dark"] .block_efprogress .efprogress {
+        --efp-blue-text: color-mix(in srgb, var(--bs-link-color, #7db8e8) 75%, var(--bs-body-color, #dee2e6));
+    }
 }
 
 .block_efprogress .efp-section + .efp-section {
@@ -193,9 +221,9 @@
 /* The pastel backgrounds are a tint of green or blue over the card of the
    theme, so the marks keep their contrast with light and with dark themes. */
 .block_efprogress .efp-done {
-    background: color-mix(in srgb, var(--efp-green) 11%, var(--efp-hole));
+    background: var(--efp-green-bg);
     color: var(--efp-green-text);
-    border-color: color-mix(in srgb, var(--efp-green) 28%, var(--efp-hole));
+    border-color: var(--efp-green-border);
 }
 
 .block_efprogress .efp-done:hover,
@@ -205,7 +233,7 @@
 }
 
 .block_efprogress .efp-now {
-    background: color-mix(in srgb, var(--efp-blue) 12%, var(--efp-hole));
+    background: var(--efp-blue-bg);
     color: var(--efp-blue-text);
     border-color: var(--efp-blue-text);
 }
@@ -243,8 +271,8 @@
    but toned down and dashed: neither the ring nor the time report count it. */
 .block_efprogress .efp-done.efp-outside {
     background: var(--efp-hole);
-    color: color-mix(in srgb, var(--efp-green) 25%, var(--bs-secondary-color, #6c757d));
-    border-color: color-mix(in srgb, var(--efp-green) 28%, var(--efp-hole));
+    color: var(--efp-outside-text);
+    border-color: var(--efp-green-border);
     border-style: dashed;
 }
 
@@ -284,12 +312,12 @@
 }
 
 .block_efprogress .efp-dot-done {
-    background: color-mix(in srgb, var(--efp-green) 11%, var(--efp-hole));
-    border: 1.5px solid color-mix(in srgb, var(--efp-green) 28%, var(--efp-hole));
+    background: var(--efp-green-bg);
+    border: 1.5px solid var(--efp-green-border);
 }
 
 .block_efprogress .efp-dot-now {
-    background: color-mix(in srgb, var(--efp-blue) 12%, var(--efp-hole));
+    background: var(--efp-blue-bg);
     border: 1.5px solid var(--efp-blue-text);
 }
 
@@ -305,7 +333,7 @@
 
 .block_efprogress .efp-dot-outside {
     background: var(--efp-hole);
-    border: 1.5px dashed color-mix(in srgb, var(--efp-green) 28%, var(--efp-hole));
+    border: 1.5px dashed var(--efp-green-border);
 }
 
 /* ── Horizontal layout (wide area: e.g. above the content in Boost Union).

@@ -11,6 +11,8 @@ All notable changes to this plugin are listed here.
   washed them out on a light theme when the device was in dark mode.
 - With a theme whose cards are transparent, the rings were drawn as filled circles and hid their figures. The
   center of the ring is now always opaque.
+- Browsers without `color-mix()`: the rings, their figures and the marks fall back to the fixed colors of the
+  standard light theme instead of losing their color.
 
 ## [0.6.5] - 2026-11-15
 
