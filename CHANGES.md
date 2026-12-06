@@ -2,7 +2,7 @@
 
 All notable changes to this plugin are listed here.
 
-## [Unreleased]
+## [0.6.6] - 2026-12-07
 
 ### Fixed
 - **Dark themes and the dark color mode of Moodle 5.3**: the blue figures ("you have 5h 27m left", the percentage of the
